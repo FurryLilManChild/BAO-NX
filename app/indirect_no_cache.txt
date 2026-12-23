@@ -1,0 +1,1 @@
+# bao-nx: the polymorphic indirect call sites (tools/indirect_no_cache.py). Katamari's were taken out (2026-12-15).

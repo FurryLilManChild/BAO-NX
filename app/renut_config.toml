@@ -1,0 +1,73 @@
+# bao-nx (Batman: Arkham Origins, title 57520828, SP.xex with title update 4, XDK 2.0.21250, D3D9LTCG) - ReXGlue codegen
+# configuration, made from the ultimate base's (katamari-nx's) on 2026-12-15.
+# The project keeps banjo-nx's internal name "renut" (generated/renut_*.h, the renut / renut_recomp targets,
+# out/renut_image.bin) so banjo-nx's CMake, post-codegen passes and renderer glue work unchanged; the NRO and the SD
+# folder are bao-nx (docs/bao-notes.md).
+
+includes = [
+"config/renut_funcs.toml",
+"config/renut_hooks.toml",
+"overrides.toml",
+]
+
+# banjo-nx's optimised codegen keys that need no per-game audit (they change how the C++ is written, not what the
+# guest sees; banjo-nx's renut_config.toml carries the reasoning and the console measurements for each):
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fcti_inline = true
+dcbt_prefetch = true
+rotate_word_shifts = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = true
+fp_copy_pairs = true
+fp_copy_forwarding = true
+div_inline = true
+fp_moves_modeless = true
+# The register "diet" keys (non_volatile_as_local, non_argument_as_local, elide_lr_stores) each need this game's own
+# audit (tools/read_before_write.py, tools/non_argument_audit.py) on a code generation without them. bao-nx's first
+# generation (2026-12-15) runs without them; docs/bao-notes.md, "Codegen options", says when they go on.
+# bao-nx (2026-12-15, the overnight build): the diet on, the base's katamari-notes procedure.
+# tools/non_argument_audit.py on a generation without the options (out/audit/gen): ENTRY 295 / RET 6, HANDOVER 0;
+# 218 of them the save / restore helpers (kept by name by the generator), the other 83 below. No D3DX shader compiler
+# in the image (Gears-NX's boot failure: none of D3DXCompile, vs_3_0, HLSL). v64-v127 kept in ctx as Katamari's
+# (a codec keeping constants in VMX128 registers across calls decoded movies as green blocks).
+non_volatile_as_local = true
+# v29: sub_82E27E98 reads it before writing it (read_before_write on out/audit/gen2), from its callers.
+non_volatile_as_local_keep = ["v29", "v64-v127"]
+elide_lr_stores = true
+non_argument_as_local = true
+# + sub_82C96188 / sub_82CAA698: setjmp callers, r11 into the jump buffer (non_argument_audit --with-option's one
+# HANDOVER; Gears-NX kept its setjmp caller the same way).
+non_argument_as_local_keep = [
+    0x82C96188, 0x82CAA698,
+    0x822C2270, 0x827B2A70, 0x8290EE60, 0x8290F1C8, 0x8290F3F8, 0x829240C0, 0x82924318, 0x829247E0,
+    0x82925660, 0x829257F0, 0x82925B48, 0x8292E580, 0x8293C4F8, 0x82B14198, 0x82BA5C50, 0x82D8FAB0,
+    0x82D8FAD0, 0x82D8FF58, 0x82D8FF84, 0x82D9008C, 0x82D900AC, 0x82D9034C, 0x82D9036C, 0x82D90774,
+    0x82D90794, 0x82D90980, 0x82D90DF4, 0x82D90E14, 0x82D910FC, 0x82D9111C, 0x82D912BC, 0x82D912DC,
+    0x82D91464, 0x82D91484, 0x82D91ADC, 0x82D91AFC, 0x82D93BE0, 0x82D93C00, 0x82D94C44, 0x82D94D84,
+    0x82D94DA4, 0x82D960EC, 0x82D9610C, 0x82D96194, 0x82D9779C, 0x82D977BC, 0x82D9D10C, 0x82D9D12C,
+    0x82D9D288, 0x82D9D2A8, 0x82D9E378, 0x82D9E398, 0x82D9E664, 0x82D9E684, 0x82D9E8B0, 0x82D9E8D0,
+    0x82D9EF60, 0x82D9EF80, 0x82DA3C70, 0x82DA3C9C, 0x82DA4304, 0x82DA4324, 0x82DA6498, 0x82DA64B8,
+    0x82DA6758, 0x82DA7164, 0x82DA7184, 0x82DA78B4, 0x82DA78D4, 0x82DB77F0, 0x82DB7818, 0x82DB7AE4,
+    0x82DB7B0C, 0x82DB83A8, 0x82DB83C8, 0x82E27E98, 0x82E28380, 0x82E29B48, 0x82E29F98, 0x82E2A308,
+    0x82E2A710, 0x82FD0220, 0x82FD0BC0,
+]
+
+# setjmp / longjmp (2026-12-15, by shape on the first generation's image, tools/ppc_dis.py; Katamari's forms):
+# setjmp 0x82D95580 checks a hook word (`lis r4,0x8346; lwz r0,-12468(r4); bnectr`), then `mflr r0; mfcr r4` and saves
+# f14-f31 from `stfd f14,0(r3)` (0x82D9559C, the only such word in the image); longjmp 0x82D95260 (`mr r6,r4`; the buffer
+# r3 copied to r7, `lfd f14,0(r7)` at 0x82D9529C, the only such word) reloads them. 3 callers of longjmp by bl, 1 by b.
+setjmp_address = 0x82D95580
+longjmp_address = 0x82D95260
+
+project_name = "renut"
+file_path = "assets/SP.xex"
+out_directory_path = "generated"
+
+[functions]

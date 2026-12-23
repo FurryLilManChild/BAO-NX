@@ -1,0 +1,13 @@
+# bao-nx: play with the diagnostics off. Copy over sdmc:/switch/bao-nx/bao-nx.toml to use.
+# The renderer's 10 s report stays on (frame rate in the log); the call counting of the profiler is off.
+
+msaa_level = 1
+frame_cap = "Off"
+user_language = 1
+input_xbox_layout = true
+
+prototype_report_seconds = 10
+switch_perf_count_calls = false
+switch_profile_stacks = false
+switch_profile_addresses = false
+banjo_diag_runtime_census = false

@@ -1,0 +1,13 @@
+# bao-nx: an in-run A/B with 30 s halves on the do-nothing control target (10: nothing switches). Copy over
+# sdmc:/switch/bao-nx/bao-nx.toml to use. The "[renut A/B]" line every 10 s gives both halves' frame rate, render
+# thread and GPU time; with the control target the two halves should agree, which measures the session's own noise.
+# A real A/B later replaces 10 with the targets to compare ("10,15": the control first).
+
+msaa_level = 1
+frame_cap = "Off"
+user_language = 1
+input_xbox_layout = true
+
+prototype_report_seconds = 10
+banjo_renut_ab_s = 30
+banjo_renut_ab_targets = "10"

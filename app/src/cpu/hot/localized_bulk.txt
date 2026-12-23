@@ -1,0 +1,1 @@
+# bao-nx: the bulk machine copies (tools/switch_hot_bulk.py --merge). Katamari's entries were taken out (2026-12-15).

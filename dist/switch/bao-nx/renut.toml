@@ -1,0 +1,12 @@
+# bao-nx: the shipped settings (a player's build). Copy over sdmc:/switch/bao-nx/bao-nx.toml to use.
+# Everything not here is the NRO's built-in default (app/bao_switch_defaults.toml).
+
+# The game's own picture, no extra edge smoothing (pixel-identical to the Xbox 360's draw).
+msaa_level = 1
+# The game's own frame rate (uncapped, as on the Xbox 360).
+frame_cap = "Off"
+user_language = 1
+input_xbox_layout = true
+
+# Players: no 10 s renderer report (the game thread builds it).
+prototype_report_seconds = 0

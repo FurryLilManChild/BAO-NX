@@ -1,0 +1,2 @@
+# bao-nx: indirect call promotions (tools/indirect_promotions.py --census ... --gen app/generated). Katamari's were taken
+# out (2026-12-15); this game's come from its own census (step 1 of the porting prompt).

@@ -1,0 +1,7 @@
+# bao-nx: the localized native copies (tools/localize_native.py --list). Katamari's entries were taken out (2026-12-15).
+# A line is "<address> [options] <what>"; this game's come from its own profiles.
+# 2026-12-22: the four with a hand-written native (hand.txt).
+82D935C0 C runtime memset (hand-written native)
+82D92110 C runtime memcpy (hand-written native)
+82A6FDB8 Direct3D vertex shader float constants (hand-written native)
+82A6FE90 Direct3D pixel shader float constants (hand-written native)

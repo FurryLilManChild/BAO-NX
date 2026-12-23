@@ -1,0 +1,42 @@
+# bao-nx (2026-12-22): prefetch rules for Batman: Arkham Origins (docs/memory-predictor.md), found by tools/prefetch_tune.py
+# on three recordings of the open city (North Gotham) at the normal clocks (--memory 200 --earlier 40). Hints only: the
+# picture and the game do not change. Model, on the recording the search did not see: render thread -6.4 %.
+826DB904 lines 112    # sub_826DB8B8 lfs f7,112(r26): without it +0.15 % of the cycles
+826DC5F4 lines 196f    # sub_82583340 lwz r10,196(r27): without it +0.15 % of the cycles
+826DC538 array 12 96 128 16f    # sub_826DC428 lwzx r30,r26,r11: without it +0.14 % of the cycles
+8231093C ahead 64    # sub_82310920 lfs f0,48(r5): without it +0.13 % of the cycles
+827059D8 ahead 408f    # sub_8262C460 lfs f13,192(r11): without it +0.12 % of the cycles
+825FAAC4 lines 248 128 68    # sub_825FAA18 lwz r5,196(r11): without it +0.10 % of the cycles
+8277F3FC ahead 64    # sub_8277F328 lwz r10,0(r11): without it +0.10 % of the cycles
+824865C0 array 4 152f 8f 48f 84f    # sub_82486500 lwzx r7,r10,r8: without it +0.08 % of the cycles
+826DC548 ahead 256f    # sub_826DC428 lwz r29,96(r30): without it +0.07 % of the cycles
+82CC8F0C list 4 16 32 388 180 324f 652f 468f 580f 704f    # sub_82CC8CC8 lwz r31,4(r31): without it +0.07 % of the cycles
+825FAAAC lines 48    # sub_82310920 lfs f0,48(r5): without it +0.07 % of the cycles
+826DBC78 lines 80f    # sub_826DBC38 lwz r11,80(r28): without it +0.06 % of the cycles
+82377C5C lines 100 212 244    # sub_82377C20 lwz r23,96(r1): without it +0.06 % of the cycles
+8233136C lines 52    # sub_825D3C68 lfs f12,52(r11): without it +0.06 % of the cycles
+825F67FC ahead 64    # sub_825F6748 lwz r8,0(r11): without it +0.04 % of the cycles
+825F6484 ahead 64    # sub_825F63D0 lwz r8,0(r11): without it +0.04 % of the cycles
+8234F708 lines 100 204    # sub_8234F670 lwz r10,16(r30): without it +0.04 % of the cycles
+82265318 ahead -256    # sub_822652E8 lwz r11,32(r31): without it +0.04 % of the cycles
+82514EA8 ahead 64    # sub_82514DD0 lwz r8,0(r10): without it +0.04 % of the cycles
+82592F6C lines 200    # sub_82592F48 lwz r11,4(r31): without it +0.03 % of the cycles
+825F67B8 ahead 64    # sub_825F6748 lwz r27,16(r31): without it +0.03 % of the cycles
+8279D20C ahead 64    # sub_8279D130 lwz r5,8(r4): without it +0.03 % of the cycles
+825E2828 lines 372    # sub_825E2760 lfs f12,52(r11): without it +0.03 % of the cycles
+82331254 ahead 128f    # sub_82330E88 lwz r9,0(r3): without it +0.03 % of the cycles
+824860D8 lines -200    # sub_825E2760 lwz r11,120(r11): without it +0.03 % of the cycles
+82331254 ahead 32    # sub_82330E88 lwz r9,0(r3): without it +0.02 % of the cycles
+826DC5F4 lines 100    # sub_82583340 lwz r10,196(r27): without it +0.02 % of the cycles
+827058F4 ahead -64f    # sub_827058B0 lwz r11,100(r3): without it +0.02 % of the cycles
+8231093C ahead -144    # sub_82310920 lfs f0,48(r5): without it +0.01 % of the cycles
+82A6BA6C ahead -128    # sub_82A6BA48 lwz r10,24(r5): without it +0.01 % of the cycles
+824860D8 array 8 120    # sub_825E2760 lwz r11,120(r11): without it +0.01 % of the cycles
+82327994 ahead 272    # sub_82327968 lwz r11,120(r3): without it +0.01 % of the cycles
+8222DCB0 ahead -64    # sub_8222DCB0 lwz r11,56(r4): without it +0.01 % of the cycles
+82592F7C ahead 192    # sub_82592F48 lwz r8,444(r29): without it +0.00 % of the cycles
+826DBF80 lines 112    # sub_826DBC38 lwz r28,80(r28): without it +0.00 % of the cycles
+823C8E20 ahead 64    # sub_823C8AC8 lwzx r9,r9,r8: without it +0.00 % of the cycles
+823C8E00 ahead 64f    # sub_823C8AC8 lwz r3,4(r10): without it +0.00 % of the cycles
+823C3814 array 4 20 60 116 152    # sub_823C35F0 lwzx r31,r8,r25: without it +0.00 % of the cycles
+825833CC ahead 128f    # sub_82583340 lwz r10,196(r27): without it -0.00 % of the cycles

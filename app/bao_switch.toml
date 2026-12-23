@@ -1,0 +1,75 @@
+# Batman: Arkham Origins for the Switch (bao-nx): your options. Every other setting is built into the NRO
+# (app/bao_switch_defaults.toml). Delete this file and the game writes it again at the next start.
+
+# Extra edge smoothing (MSAA) over the game's own picture: 1 (off, the game's own picture, the default), 2 or 4.
+# More gives smoother edges and more GPU work.
+msaa_level = 1
+
+# Handheld: the 3D is drawn at 960x540 (540) and the text at 720, for speed. 720 = the Xbox 360's own.
+banjo_renut_render_height_handheld = 540
+
+# Lighter effects, for speed. "Game" in each = the Xbox 360's own picture. The port menu changes them too.
+bao_ue3_shadows = "Lower"
+bao_ue3_ambient_occlusion = "Off"
+bao_ue3_motion_blur = "Off"
+bao_ue3_light_shafts = "Off"
+bao_ue3_half_res_effects = "On"
+
+# Frame rate cap: "Off" (no cap), "Game" (the game's own on the Xbox 360, 30) or a number from "30" to "60" in steps of 5.
+frame_cap = "Off"
+
+# The language the game is told the console has. Only "English" has been tested: the German, Spanish, French and Italian
+# voices are on disc 2, which this port does not include. "System" = the Switch's own language.
+language = "English"
+
+# Face buttons by position, as on an Xbox pad (bottom = A). false = by letter.
+input_xbox_layout = true
+
+# Single Joy-Cons are held sideways, one per player.
+input_joycon_sideways = true
+# With it, a single Joy-Con's stick is turned for the sideways grip.
+input_joycon_sideways_stick = true
+
+# Logs: the game writes logs/ next to the NRO (one file per start; delete the folder any time). Please send it with a
+# problem report. "off" and false: no logs.
+log_level = "info"
+log_file_writer = true
+
+# Button mapping for each player: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
+
+[input_p2]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
